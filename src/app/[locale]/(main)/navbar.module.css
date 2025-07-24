@@ -1,0 +1,14 @@
+.menuDropdown {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.2rem);
+  margin-left: 20rem; /* ml-80 */
+  transform: translateX(-50%);
+  padding-top: 1rem; /* pt-4 */
+}
+
+@supports (-webkit-touch-callout: none) {
+  .menuDropdown {
+    margin-left: 11rem; /* ml-44 */
+  }
+}

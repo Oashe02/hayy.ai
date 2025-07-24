@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.klugsys.com
+
+# Sitemaps
+Sitemap: https://www.klugsys.com/sitemap.xml
