@@ -11,7 +11,7 @@ export default function Localelayout({
 		<div className="bg-[#040711]">
 			<Navbar />
 			<main>{children}</main>
-			{/* <Footer /> */}
+			<Footer />
 			{/* <CookieConsent /> */}
 		</div>
 	);

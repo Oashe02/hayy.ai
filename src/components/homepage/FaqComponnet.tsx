@@ -105,7 +105,7 @@ const AccordionItem = ({
 
 const FaqSection = () => {
 	return (
-		<section className="relative w-full overflow-hidden bg-gradient-to-br from-[#22686B] to-[#22B1B7] px-4 py-24 text-white sm:py-32 lg:h-[800px]">
+		<section className="relative z-20 w-full bg-gradient-to-br from-[#22686B] to-[#22B1B7] px-4 pb-20 pt-24 text-white sm:pt-32">
 			<div
 				className="absolute right-0 top-0 h-96 w-96 opacity-20"
 				style={{
@@ -137,21 +137,17 @@ const FaqSection = () => {
 					))}
 				</div>
 
-				<motion.div
-					className="relative overflow-hidden rounded-2xl bg-white text-gray-800 shadow-2xl"
-					style={{
-						height: "200px", // Fixed height
-						marginBottom: "-100px", // Half extends into footer
-						zIndex: 30,
-					}}
-					initial={{ opacity: 0, scale: 0.9 }}
-					whileInView={{ opacity: 1, scale: 1 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.7, delay: 0.3 }}
-				>
-					<div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-teal-100/50 blur-2xl filter"></div>
-					<div className="relative z-10 flex h-full items-center p-8">
-						<div className="grid w-full grid-cols-1 items-center gap-6 md:grid-cols-3">
+				<div className="absolute -bottom-40 left-4 right-4 z-50 mx-auto max-w-6xl translate-y-1/2 transform">
+					<motion.div
+						className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-white p-8 text-gray-800 shadow-2xl"
+						style={{ zIndex: 50 }}
+						initial={{ opacity: 0, scale: 0.9 }}
+						whileInView={{ opacity: 1, scale: 1 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.7, delay: 0.3 }}
+					>
+						<div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-teal-100/50 blur-2xl filter"></div>
+						<div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-3">
 							<div className="md:col-span-2">
 								<h2 className="text-2xl font-bold">
 									Looking to transform your real estate journey?
@@ -167,8 +163,8 @@ const FaqSection = () => {
 								</button>
 							</div>
 						</div>
-					</div>
-				</motion.div>
+					</motion.div>
+				</div>
 			</div>
 		</section>
 	);
