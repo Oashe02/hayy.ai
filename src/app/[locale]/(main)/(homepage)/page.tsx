@@ -14,7 +14,7 @@ import FaqSection from "@/components/homepage/FaqComponnet";
 export default function Home() {
 	return (
 		<div className="font-inter relative min-h-screen w-full bg-[#f7fafd]">
-			<HeroSection />
+			{/* <HeroSection /> */}
 			<FeatureSection />
 			<WhyHayyAISection />
 			<WorksForSection />
