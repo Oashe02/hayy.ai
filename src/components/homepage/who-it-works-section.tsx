@@ -47,7 +47,7 @@ const WorksForSection = () => {
 									<img
 										src="/assets/home/robot.png"
 										alt="Hayy Ai Robot"
-										className="h-10 w-10 object-contain"
+										className="h-20 w-20 object-contain"
 									/>
 								</div>
 								<p className="mt-4 justify-start text-xl font-semibold text-[#5A5F6C]">
