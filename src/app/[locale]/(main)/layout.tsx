@@ -9,7 +9,7 @@ export default function Localelayout({
 }) {
 	return (
 		<div className="bg-[#040711]">
-			<Navbar />
+			{/* <Navbar /> */}
 			<main>{children}</main>
 			<Footer />
 			{/* <CookieConsent /> */}

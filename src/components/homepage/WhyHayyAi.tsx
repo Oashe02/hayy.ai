@@ -191,7 +191,7 @@ const WhyHayyAISection = () => {
 
 						<div className="relative z-50">
 							<h2 className="text-4xl font-bold tracking-tight text-[#213D39] sm:text-5xl lg:text-6xl">
-								Why Hayy.AI?
+								What Is Hayy.AI?{" "}
 							</h2>
 							<p className="mt-6 text-lg leading-relaxed text-[#5A5F6C]">
 								Hayy.AI is your always-on, intelligent real estate companion —
