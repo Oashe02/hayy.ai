@@ -162,7 +162,7 @@ const WhyHayyAISection = () => {
 	return (
 		<section className="relative w-full bg-gray-50 px-4 py-24 sm:py-32">
 			<div className="absolute left-0 top-0 z-0 h-96 w-96 -translate-x-1/3 -translate-y-1/3 rounded-full bg-teal-200/30 opacity-80 blur-3xl"></div>
-			<div className="absolute right-0 top-0 z-0 h-[80%] w-[50%] rounded-tl-[60px] bg-[#97E1E5]/20"></div>
+			<div className="absolute right-0 top-0 z-0 h-[80%] w-[50%] rounded-tl-[60px] bg-[#97E1E5]/20 blur-3xl filter"></div>
 
 			<motion.div
 				className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-24"

@@ -105,7 +105,13 @@ const AccordionItem = ({
 
 const FaqSection = () => {
 	return (
-		<section className="relative z-20 w-full bg-gradient-to-br from-[#22686B] to-[#22B1B7] px-4 pb-20 pt-24 text-white sm:pt-32">
+		<section
+			className="relative z-20 w-full rounded-t-[60px] px-4 pb-20 pt-24 text-white sm:pt-32"
+			style={{
+				background: "linear-gradient(135deg, #22686B, #a8e3e6, #22B1B7)",
+			}}
+		>
+			{/* bg-gradient-to-br from-[#22686B] to-[#22B1B7] */}
 			<div
 				className="absolute right-0 top-0 h-96 w-96 opacity-20"
 				style={{
