@@ -1,6 +1,9 @@
 "use client";
 
-import HeroSection from "@/components/homepage/heroSection";
+import {
+	DesktopHeroSection,
+	MobileHeroSection,
+} from "@/components/homepage/heroSection";
 import WorksForSection from "@/components/homepage/who-it-works-section";
 import HayyCarousel from "@/components/homepage/hayaicarousal";
 import MobileAppSection from "@/components/homepage/mobileapp";
@@ -14,9 +17,14 @@ import FaqSection from "@/components/homepage/FaqComponnet";
 export default function Home() {
 	return (
 		<div className="font-inter relative min-h-screen w-full bg-[#f7fafd]">
-			{/* <HeroSection /> */}
+			<div className="hidden lg:block">
+				<DesktopHeroSection />
+			</div>
+			<div className="block lg:hidden">
+				<MobileHeroSection />
+			</div>
 			<FeatureSection />
-			<WhyHayyAISection />
+			{/* <WhyHayyAISection /> */}
 			<WorksForSection />
 			<EarlyBirdSection />
 			<PricingSection />

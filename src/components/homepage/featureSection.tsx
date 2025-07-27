@@ -136,7 +136,7 @@ const FeatureItem = ({
 		{!isLast && (
 			<div className="absolute left-[29px] top-14 h-full w-[3px] bg-[repeating-linear-gradient(0deg,_#1ee0eb,_#1ee0eb_4px,_transparent_4px,_transparent_10px)]"></div>
 		)}
-		<div className="absolute left-0 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-[#ffffff] via-[#22B1B7] to-[#0b8286] text-2xl font-bold text-white shadow-md">
+		<div className="absolute left-0 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-[#93F3F7] to-[#22B1B7] text-2xl font-bold text-white shadow-md">
 			{number}
 		</div>
 		<div className="ml-4">
@@ -178,13 +178,13 @@ const FeatureSection = () => {
 					<div className="space-y-16">
 						<FeatureItem
 							number="1"
-							title="Hayy.AI Searches"
+							title="Talk to Hayy.AI"
 							description="It instantly scans thousands of listings and filters based on your exact needs — location, price, preferences, and more."
 						/>
 						<FeatureItem
 							number="2"
-							title="It Matches"
-							description="Smart algorithms evaluate lifestyle signals and buyer intent to find perfect-fit properties in real time."
+							title="Companinion"
+							description="“Welcome to Dubai! Based on your preferences, I’ve found peaceful apartments near Dubai Marina with English-speaking schools and nature access for your family.”"
 						/>
 						<FeatureItem
 							number="3"

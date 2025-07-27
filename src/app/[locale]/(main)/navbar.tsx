@@ -1,250 +1,3 @@
-// "use client";
-
-// import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-// import styles from "./navbar.module.css";
-// import { Input } from "@/components/ui/input";
-// import { usePathname } from "next/navigation";
-// import { useTranslations } from "next-intl";
-// import Link from "@/components/locale-link";
-// import { Search } from "lucide-react";
-// import { useState } from "react";
-// import { cn } from "@/lib/utils";
-// import Image from "next/image";
-// import { toast } from "sonner";
-// import { Button } from "@/components/ui/button";
-// import ChangeLangButton from "@/components/change-lang-button";
-// import { MobileNavbar } from "@/components/mobile-navbar";
-
-// const transition = {
-// 	type: "spring" as const,
-// 	mass: 0.5,
-// 	damping: 11.5,
-// 	stiffness: 100,
-// 	restDelta: 0.001,
-// 	restSpeed: 0.001,
-// };
-
-// interface MenuProps {
-// 	setActive: (item: string | null) => void;
-// 	children: React.ReactNode;
-// }
-
-// const Menu: React.FC<MenuProps> = ({ setActive, children }) => {
-// 	return (
-// 		<nav
-// 			onMouseLeave={() => setActive(null)}
-// 			className="flex items-center space-x-6 rounded-full border border-gray-700 bg-[#181C23] px-6 py-2"
-// 		>
-// 			{children}
-// 		</nav>
-// 	);
-// };
-
-// interface HoveredLinkProps {
-// 	children: React.ReactNode;
-// 	href: string;
-// 	isCurrent?: boolean;
-// 	[rest: string]: any;
-// }
-
-// const HoveredLink: React.FC<HoveredLinkProps> = ({
-// 	children,
-// 	href,
-// 	isCurrent = false,
-// 	...rest
-// }) => {
-// 	return (
-// 		<Link
-// 			href={href}
-// 			{...rest}
-// 			className={cn(
-// 				"group relative rounded-full px-3 py-1 text-sm font-semibold transition-colors duration-200",
-// 				isCurrent ? "text-white" : "text-gray-300 hover:text-white",
-// 			)}
-// 		>
-// 			{children}
-// 			<span
-// 				className={cn(
-// 					"pointer-events-none absolute bottom-0 left-1/2 h-[3px] w-0 -translate-x-1/2 rounded bg-purple-500 transition-all duration-300",
-// 					isCurrent ? "w-8" : "group-hover:w-8",
-// 				)}
-// 			/>
-// 		</Link>
-// 	);
-// };
-
-// const navItems = [
-// 	{ title: "home", href: "/", redirect: false },
-// 	{ title: "features", href: "/", redirect: false },
-// 	{ title: "agents", href: "/", redirect: false },
-// 	{ title: "contacts", href: "/", redirect: false },
-// 	{ title: "aboutUs", href: "/", redirect: false },
-// ];
-
-// interface NavbarProps {
-// 	className?: string;
-// }
-
-// export default function Navbar({ className }: NavbarProps) {
-// 	const t = useTranslations();
-// 	const [hidden, setHidden] = useState(false);
-// 	const [active, setActive] = useState<string | null>(null);
-// 	const { scrollY } = useScroll();
-// 	const pathname = usePathname();
-// 	const data = t.raw("ainavbar") as {
-// 		home: string;
-// 		features: string;
-// 		agents: string;
-// 		contacts: string;
-// 		aboutUs: string;
-// 		contactUs: string;
-// 		searchPlaceholder: string;
-// 	};
-
-// 	// Normalize pathname: remove locale prefix and trailing slash
-// 	const normalizedPathname =
-// 		pathname.replace(/^\/[a-z]{2}(?=\/)/, "").replace(/\/$/, "") || "/";
-
-// 	const path = pathname.split("/")[2];
-// 	const isInclusion = !["product-catalogue"].includes(path);
-
-// 	useMotionValueEvent(scrollY, "change", (latest) => {
-// 		const previous = Number(scrollY.getPrevious());
-// 		if (latest > previous && latest >= 80) setHidden(true);
-// 		else setHidden(false);
-// 	});
-
-// 	return (
-// 		<motion.header
-// 			variants={{ visible: { y: 0 }, hidden: { y: "-100%" } }}
-// 			animate={hidden && isInclusion ? "hidden" : "visible"}
-// 			transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }}
-// 			className={cn(
-// 				"from-2% relative top-0 z-50 w-full bg-transparent",
-// 				isInclusion && "sticky",
-// 				className,
-// 			)}
-// 		>
-// 			{/* Mobile Navbar (visible on small screens) */}
-// 			<nav
-// 				className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between bg-transparent px-6 py-6 md:hidden"
-// 				dir={t("locale") === "ar" ? "rtl" : "ltr"}
-// 				style={{
-// 					fontFamily: t("locale") === "ar" ? "Amiri, serif" : "inherit",
-// 				}}
-// 			>
-// 				<div className="flex items-center">
-// 					<Link href={"/"}>
-// 						<Image
-// 							src={"/assets/home/logo.png"}
-// 							alt="KLUGSYS LOGO"
-// 							width={130}
-// 							height={80}
-// 							className="object-fit"
-// 						/>
-// 					</Link>
-// 				</div>
-// 				<div className="item-center flex space-x-2">
-// 					{/* <ChangeLangButton /> */}
-// 					<MobileNavbar
-// 						navItems={navItems.map((item) => ({
-// 							...item,
-// 							title: t(`ainavbar.${item.title}`),
-// 						}))}
-// 					/>
-// 				</div>
-// 			</nav>
-
-// 			{/* Desktop Navbar (visible on md+ screens) */}
-// 			<nav
-// 				className="relative z-10 mx-auto hidden w-full max-w-7xl items-center justify-between bg-transparent px-6 py-6 md:flex"
-// 				dir={t("locale") === "ar" ? "rtl" : "ltr"}
-// 				style={{
-// 					fontFamily: t("locale") === "ar" ? "Amiri, serif" : "inherit",
-// 				}}
-// 			>
-// 				<div className="flex items-center">
-// 					<Link href={"/"}>
-// 						<Image
-// 							src={"/assets/home/logo.png"}
-// 							alt="KLUGSYS LOGO"
-// 							width={130}
-// 							height={80}
-// 							className="object-fit"
-// 						/>
-// 					</Link>
-// 				</div>
-
-// 				<div className="flex flex-1 justify-center">
-// 					<Menu setActive={setActive}>
-// 						<HoveredLink href="/" isCurrent={normalizedPathname === "/"}>
-// 							{data.home}
-// 						</HoveredLink>
-// 						<HoveredLink
-// 							href="/"
-// 							isCurrent={normalizedPathname === "/features"}
-// 						>
-// 							{data.features}
-// 						</HoveredLink>
-// 						<HoveredLink href="/" isCurrent={normalizedPathname === "/agents"}>
-// 							{data.agents}
-// 						</HoveredLink>
-// 						<HoveredLink
-// 							href="/"
-// 							isCurrent={normalizedPathname === "/contacts"}
-// 						>
-// 							{data.contacts}
-// 						</HoveredLink>
-// 						<HoveredLink
-// 							href="/"
-// 							isCurrent={normalizedPathname === "/about-us"}
-// 						>
-// 							{data.aboutUs}
-// 						</HoveredLink>
-// 					</Menu>
-// 				</div>
-
-// 				<div className="flex items-center space-x-4">
-// 					{/* <ChangeLangButton /> */}
-// 					<Link href={"/"}>
-// 						<Button
-// 							variant="outline"
-// 							size="sm"
-// 							className="ml-2 rounded-full border border-gray-600 bg-transparent px-5 py-1 text-sm font-normal text-gray-300 hover:bg-gray-800 hover:text-white"
-// 						>
-// 							{data.contactUs}
-// 						</Button>
-// 					</Link>
-// 				</div>
-// 			</nav>
-// 		</motion.header>
-// 	);
-// }
-
-// interface SearchButtonProps {
-// 	searchPlaceholder?: string;
-// }
-
-// const SearchButton: React.FC<SearchButtonProps> = ({
-// 	searchPlaceholder = "",
-// }) => {
-// 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-// 		e.preventDefault();
-// 		toast.info("Coming soon..");
-// 	}
-// 	return (
-// 		<>
-// 			<form onSubmit={handleSubmit} className={"relative"}>
-// 				<Input
-// 					placeholder={searchPlaceholder}
-// 					className="max-w-56 rounded-full border-accent-foreground/20 bg-transparent px-5 pe-10"
-// 				/>
-// 				<Search className="absolute top-1/2 size-5 -translate-y-1/2 ltr:right-4 rtl:left-4" />
-// 			</form>
-// 		</>
-// 	);
-// };
-
 "use client";
 
 import React, { useState } from "react";
@@ -257,11 +10,13 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [hidden, setHidden] = useState(false);
 	const { scrollY } = useScroll();
+	const pathname = usePathname(); // Get the current pathname
 
 	const navVariants: Variants = {
 		visible: { y: 0, transition: { duration: 0.3, ease: "easeInOut" } },
@@ -288,14 +43,25 @@ const Navbar = () => {
 		}
 	});
 
+	const navItems = [
+		{ title: "Home", href: "/" },
+		{ title: "Features", href: "/features" },
+		{ title: "About", href: "/about" },
+		{ title: "Agents", href: "/agents" },
+		{ title: "Contact us", href: "/contact-us" },
+	];
+
+	const normalizedPathname =
+		pathname?.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
+
 	return (
 		<>
 			<motion.nav
 				variants={navVariants}
 				animate={hidden ? "hidden" : "visible"}
-				className="fixed left-0 right-0 top-0 z-50 bg-white/80 shadow-md backdrop-blur-md"
+				className="fixed left-0 right-0 top-0 z-50"
 			>
-				<div className="mx-auto max-w-7xl px-6 lg:px-8">
+				<div className="mx-auto max-w-7xl">
 					<div className="flex h-20 items-center justify-between">
 						{/* Logo */}
 						<div className="flex-shrink-0">
@@ -313,39 +79,25 @@ const Navbar = () => {
 						{/* Desktop Navigation */}
 						<div className="ml-auto hidden items-center gap-8 font-bold lg:flex">
 							<div className="mx-8 h-8 w-px bg-gray-200"></div>
-							<a
-								href="#"
-								className="text-[#3D3D3D] transition-colors hover:text-[#1B9FA5]"
-							>
-								Home
-							</a>
-							<a
-								href="#"
-								className="text-[#3D3D3D] transition-colors hover:text-[#1B9FA5]"
-							>
-								Features
-							</a>
-							<a
-								href="#"
-								className="text-[#3D3D3D] transition-colors hover:text-[#1B9FA5]"
-							>
-								About
-							</a>
-							<a
-								href="#"
-								className="text-[#3D3D3D] transition-colors hover:text-[#1B9FA5]"
-							>
-								Agents
-							</a>
-							<a
-								href="#"
-								className="text-[#3D3D3D] transition-colors hover:text-[#1B9FA5]"
-							>
-								Contact us
-							</a>
+							{navItems.map((item) => {
+								const normalizedHref =
+									item.href === "/" ? "/" : item.href.replace(/\/$/, "");
+								const isActive = normalizedPathname === normalizedHref;
+
+								return (
+									<Link
+										key={item.href}
+										href={item.href}
+										className={`text-[#3D3D3D] transition-colors hover:text-[#1B9FA5] ${
+											isActive ? "font-bold text-[#1B9FA5]" : ""
+										}`}
+									>
+										{item.title}
+									</Link>
+								);
+							})}
 						</div>
 
-						{/* Desktop Join Us Button */}
 						<div className="ml-auto hidden lg:block">
 							<button className="rounded-lg bg-gradient-to-l from-[#85D6DD] to-[#22B1B7] px-6 py-2 font-semibold text-white shadow-lg transition-shadow duration-300 hover:shadow-xl">
 								Join us
@@ -410,36 +162,24 @@ const Navbar = () => {
 							</button>
 						</div>
 						<div className="mt-16 flex flex-col items-center gap-8">
-							<a
-								href="#"
-								className="text-2xl text-gray-700 transition-colors hover:text-[#1B9FA5]"
-							>
-								Home
-							</a>
-							<a
-								href="#"
-								className="text-2xl text-gray-700 transition-colors hover:text-[#1B9FA5]"
-							>
-								Features
-							</a>
-							<a
-								href="#"
-								className="text-2xl text-gray-700 transition-colors hover:text-[#1B9FA5]"
-							>
-								About
-							</a>
-							<a
-								href="#"
-								className="text-2xl text-gray-700 transition-colors hover:text-[#1B9FA5]"
-							>
-								Agents
-							</a>
-							<a
-								href="#"
-								className="text-2xl text-gray-700 transition-colors hover:text-[#1B9FA5]"
-							>
-								Contact us
-							</a>
+							{navItems.map((item) => {
+								const normalizedHref =
+									item.href === "/" ? "/" : item.href.replace(/\/$/, "");
+								const isActive = normalizedPathname === normalizedHref;
+
+								return (
+									<Link
+										key={item.href}
+										href={item.href}
+										onClick={() => setIsMenuOpen(false)}
+										className={`text-2xl text-gray-700 transition-colors hover:text-[#1B9FA5] ${
+											isActive ? "font-bold text-[#1B9FA5]" : ""
+										}`}
+									>
+										{item.title}
+									</Link>
+								);
+							})}
 							<button className="mt-8 w-full rounded-lg bg-gradient-to-r from-teal-400 to-cyan-500 px-6 py-3 font-semibold text-white shadow-lg">
 								Join us
 							</button>
