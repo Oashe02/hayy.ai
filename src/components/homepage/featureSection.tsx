@@ -162,7 +162,7 @@ const FeatureSection = () => {
 					</p>
 				</div>
 
-				<div className="mt-12 flex w-[800px] justify-center md:ml-8 md:justify-start">
+				<div className="mt-12 flex justify-center md:ml-8 md:justify-start lg:w-[800px]">
 					<div className="flex items-center gap-4">
 						<Star className="h-10 w-10 fill-[#22B1B7] text-[#22B1B7]" />
 						<p className="text-base font-semibold text-[#22B1B7]">
